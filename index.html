@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dunkelfeld — Was wir wissen. Was wir nicht sehen.</title>
+<meta name="description" content="Nüchterne Dokumentation zu Menschenhandel, Kindesmissbrauch und Entwicklungshilfe: Zahlen aus BKA-Lagebildern, UN-Berichten und OECD-Daten, Stand Dezember 2026.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="canonical" href="https://dunkelfeld.info/">
+<style>
+@font-face{font-family:"Space Grotesk";src:url(/fonts/space-grotesk-latin-600-normal.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(/fonts/space-grotesk-latin-700-normal.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Lora";src:url(/fonts/lora-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Lora";src:url(/fonts/lora-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Lora";src:url(/fonts/lora-latin-600-normal.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(/fonts/ibm-plex-mono-latin-600-normal.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+:root{
+  --bg:#0d0d0d; --panel:#141414; --line:#2a2a2a;
+  --text:#e9e6df; --muted:#9b978d; --light:#c9c4b8; --grey:#6e6a62; --dark:#4a4740;
+  --yellow:#f5c400; --red:#8c1c1c; --redtxt:#eab0b0; --redbg:#170f0f;
+  --sans:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
+  --serif:"Lora",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.7 var(--serif);-webkit-font-smoothing:antialiased}
+a{color:var(--yellow);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--yellow);color:#0d0d0d;padding:10px 14px;font:600 14px var(--sans);z-index:10}
+.skip:focus{left:0}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--sans);line-height:1.12;margin:0;font-weight:700}
+h2{font-size:clamp(1.7rem,4.5vw,2.3rem);margin-bottom:14px}
+h3{font-size:1.3rem;margin:0 0 10px}
+p{margin:0 0 1em}
+.label{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);margin:0 0 12px}
+
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:16px;padding-bottom:16px}
+.brand{font:700 15px var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--yellow);margin-right:10px}
+.meta{font:12px/1.5 var(--mono);color:var(--muted);text-align:right}
+
+section{padding:56px 0;border-top:1px solid var(--line)}
+.hero{padding:72px 0 64px;border-top:0}
+.hero h1{font-size:clamp(2.6rem,8vw,4.8rem);letter-spacing:-.02em}
+.hero h1 span{color:var(--muted)}
+.lead{font-size:1.15rem;color:var(--light);max-width:640px;margin:24px 0 32px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;background:var(--yellow);color:#0d0d0d;border:2px solid var(--yellow);padding:13px 22px;font:700 15px var(--sans);text-decoration:none}
+.btn.ghost{background:transparent;color:var(--yellow)}
+.btn:hover{filter:brightness(1.1)}
+.stand{font:12px var(--mono);color:var(--muted);margin:22px 0 0}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--panel);border:1px solid var(--line);padding:20px}
+.card h3{font-size:1.1rem}
+.card p{font-size:.95rem;color:var(--light);margin:0}
+.chip{display:inline-block;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border:1px solid;white-space:nowrap;line-height:1.5}
+.chip.ok{color:var(--yellow);border-color:var(--yellow)}
+.chip.mid{color:var(--light);border-color:var(--grey)}
+.chip.no{color:var(--redtxt);border-color:var(--red);background:#2a1010}
+
+.chart{background:var(--panel);border:1px solid var(--line);padding:22px;margin:26px 0}
+.ct{font:700 1.05rem var(--sans);margin:0 0 14px}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font:12px var(--mono);color:var(--muted);margin-bottom:8px}
+.legend i,.keys i{display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px}
+.row{margin:18px 0 0}
+.lab{font:12px/1.4 var(--mono);color:var(--light);margin-bottom:6px}
+.b{display:flex;align-items:center;gap:10px;margin:4px 0}
+.yr{flex:0 0 46px;font:12px var(--mono);color:var(--muted)}
+.track{flex:1;display:flex;align-items:center;min-width:0}
+.fill{height:18px;flex:none}
+.val{margin-left:8px;font:13px var(--mono);white-space:nowrap}
+.g{background:var(--grey)} .y{background:var(--yellow)} .l{background:var(--light)} .d{background:var(--dark)}
+.fill.target{background:transparent;border:2px dashed var(--yellow)}
+figcaption{font:12px/1.5 var(--mono);color:var(--muted);margin-top:16px}
+.stack{display:flex;height:44px;margin:10px 0}
+.seg{display:flex;align-items:center;justify-content:center;font:700 13px var(--mono);overflow:hidden;white-space:nowrap}
+.s1{background:var(--yellow);color:#0d0d0d}.s2{background:var(--light);color:#0d0d0d}.s3{background:var(--dark);color:var(--text)}
+.keys{display:grid;gap:6px;font:13px/1.5 var(--mono);color:var(--light);margin-top:12px}
+
+.assess{border-left:4px solid var(--red);background:var(--redbg);padding:14px 18px;margin:22px 0}
+.assess b{display:block;font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--redtxt);margin-bottom:6px}
+.assess p{margin:0;font-size:.98rem;color:var(--light)}
+
+ul.facts{list-style:none;margin:16px 0;padding:0}
+ul.facts li{padding:10px 0 10px 18px;border-bottom:1px solid var(--line);position:relative;font-size:.98rem}
+ul.facts li:before{content:"";position:absolute;left:0;top:1.15em;width:6px;height:6px;background:var(--yellow)}
+
+details.src{border:1px solid var(--line);background:var(--panel);margin:18px 0}
+details.src summary{cursor:pointer;padding:12px 16px;font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+details.src ul{margin:0;padding:0 16px 14px 36px;font-size:.88rem;line-height:1.6;color:var(--muted)}
+details.src li{margin:6px 0}
+
+.berg{width:100%;height:auto;display:block;border:1px solid var(--line);margin:22px 0 0}
+.berg text{font-family:var(--sans)}
+
+ol.dated{list-style:none;margin:20px 0;padding:0}
+ol.dated li{display:grid;grid-template-columns:160px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+ol.dated time{font:600 13px var(--mono);color:var(--yellow)}
+ol.dated p{margin:0;font-size:.98rem}
+
+.tbl{width:100%;border-collapse:collapse;margin:20px 0;font-size:.95rem}
+.tbl th{font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:2px solid var(--line)}
+.tbl td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+
+.nots{list-style:none;margin:20px 0 0;padding:0}
+.nots li{border-left:4px solid var(--red);background:var(--redbg);padding:14px 18px;margin:0 0 12px;font-size:.98rem;color:var(--light)}
+
+.next{background:var(--panel);border:1px solid var(--line);padding:28px;margin-top:22px}
+.next p{color:var(--light)}
+.help{border:1px solid var(--line);padding:20px 22px;margin-top:28px;font-size:.95rem;color:var(--light)}
+.help b{font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--yellow);display:block;margin-bottom:8px}
+.help ul{margin:0;padding-left:20px}
+
+footer{border-top:1px solid var(--line);padding:40px 0 56px;color:var(--muted);font-size:.88rem}
+footer a{color:var(--light)}
+footer .mono{font:12px var(--mono)}
+
+@media(max-width:700px){
+  ol.dated li{grid-template-columns:1fr;gap:4px}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl thead{position:absolute;left:-9999px}
+  .tbl tr{border:1px solid var(--line);background:var(--panel);margin-bottom:12px;padding:6px 0}
+  .tbl td{border:0;padding:8px 14px}
+  .tbl td:before{content:attr(data-l);display:block;font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  .chart{padding:16px}
+  .hero{padding:48px 0 44px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="top"><div class="wrap">
+  <div class="brand"><i></i>Dunkelfeld</div>
+  <div class="meta">DOSSIER 001<br>STAND 12 / 2026</div>
+</div></header>
+
+<main id="inhalt">
+
+<section class="hero"><div class="wrap">
+  <p class="label">Dokumentation · Fakten · Quellen</p>
+  <h1>Was wir wissen.<br><span>Was wir nicht sehen.</span></h1>
+  <p class="lead">Eine nüchterne Dokumentation globaler Ausbeutungssysteme — basierend auf Gerichtsakten, UN-Berichten, BKA-Statistiken und investigativen Recherchen. Wo Zahlen fehlen, steht das da.</p>
+  <div class="cta">
+    <a class="btn" href="https://dunkelfeld.report/">Weiter zu dunkelfeld.report →</a>
+    <a class="btn ghost" href="#zahlen">Die Zahlen ansehen ↓</a>
+  </div>
+  <p class="stand">Stand: 26. Dezember 2026 · vorläufige Werte sind gekennzeichnet</p>
+</div></section>
+
+<section id="prinzip"><div class="wrap">
+  <p class="label">Arbeitsweise</p>
+  <h2>Dokumentieren statt behaupten.</h2>
+  <p>Dunkelfeld stellt Aussagen mit Datum und Quelle nebeneinander. Die Schlüsse zieht, wer liest. Das ist keine Kampagne, sondern ein Archiv.</p>
+  <div class="cards">
+    <div class="card">
+      <h3>Drei Stufen</h3>
+      <p><span class="chip ok">belegt</span> Urteile, amtliche Daten, Primärquellen.<br><br><span class="chip mid">umstritten</span> Indizien, Thesen, widersprüchliche Quellen.<br><br><span class="chip no">unbelegt</span> kein Beleg oder widerlegt.</p>
+    </div>
+    <div class="card">
+      <h3>Lücken statt Lückenfüller</h3>
+      <p>Wo es keine belastbare Messung gibt, steht „unbekannt“ — nicht eine geschätzte Zahl.</p>
+    </div>
+    <div class="card">
+      <h3>Stand und Herkunft</h3>
+      <p>Jede Zahl trägt Jahr und Quelle. Vorläufige Werte sind als vorläufig markiert, Einschätzungen rot hinterlegt.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="zahlen"><div class="wrap">
+  <p class="label">Zahlen · Stand Dezember 2026</p>
+  <h2>Das Hellfeld: was erfasst wurde</h2>
+  <p>Alle Zahlen stammen aus amtlichen Lagebildern, UN-Berichten und Schätzungen internationaler Organisationen. Sie zeigen, was Behörden registriert haben. Über das Dunkelfeld sagen sie nichts.</p>
+
+  <h3 style="margin-top:36px">Deutschland: Kinder und Jugendliche</h3>
+  <p>Die Polizei registrierte 2025 insgesamt 20.051 minderjährige Opfer sexuellen Missbrauchs, nach 19.344 im Vorjahr. In mehr als der Hälfte der Fälle bestand laut BKA eine Vorbeziehung zwischen Opfer und Tatverdächtigem. Digitale Tatformen und der Einsatz von KI verändern nach dem Lagebild die Lage.</p>
+
+  <figure class="chart" style="margin-left:0;margin-right:0">
+    <p class="ct">Polizeilich erfasste Fälle und Opfer, Deutschland</p>
+    <div class="legend"><span><i class="g"></i>2024</span><span><i class="y"></i>2025</span></div>
+    <div class="row"><div class="lab">Fälle sexuellen Missbrauchs von Kindern</div>
+      <div class="b"><span class="yr">2024</span><div class="track"><div class="fill g" style="width:59.5%"></div><span class="val">16.354</span></div></div>
+      <div class="b"><span class="yr">2025</span><div class="track"><div class="fill y" style="width:62.3%"></div><span class="val">17.126</span></div></div>
+    </div>
+    <div class="row"><div class="lab">Fälle sexuellen Missbrauchs von Jugendlichen</div>
+      <div class="b"><span class="yr">2024</span><div class="track"><div class="fill g" style="width:4.3%"></div><span class="val">1.191</span></div></div>
+      <div class="b"><span class="yr">2025</span><div class="track"><div class="fill y" style="width:4.5%"></div><span class="val">1.239</span></div></div>
+    </div>
+    <div class="row"><div class="lab">Minderjährige Opfer insgesamt</div>
+      <div class="b"><span class="yr">2024</span><div class="track"><div class="fill g" style="width:70.3%"></div><span class="val">19.344</span></div></div>
+      <div class="b"><span class="yr">2025</span><div class="track"><div class="fill y" style="width:72.9%"></div><span class="val">20.051</span></div></div>
+    </div>
+    <figcaption>Fälle und Opfer sind verschiedene Einheiten. Quelle: BKA-Bundeslagebild „Sexualdelikte zum Nachteil von Kindern und Jugendlichen“ 2025, ausgewertet über Presseberichte.</figcaption>
+  </figure>
+
+  <div class="assess"><b>Einschätzung</b><p>Polizeiliche Statistiken messen Anzeigen und Ermittlungen, nicht die tatsächliche Zahl der Taten. Ein Anstieg kann mehr Taten bedeuten — oder mehr Anzeigen und intensivere Verfolgung. Berichte zum Lagebild gehen von einer hohen Dunkelziffer aus.</p></div>
+
+  <details class="src"><summary>Quellen anzeigen</summary><ul>
+    <li>BKA: Bundeslagebild „Sexualdelikte zum Nachteil von Kindern und Jugendlichen“ 2025 (Primärdokument: bka.de)</li>
+    <li><a href="https://www.nordkurier.de/politik/mehr-opfer-neue-gefahren-sexueller-missbrauch-von-kindern-nimmt-zu-4733119">Nordkurier: Sexueller Missbrauch von Kindern nimmt zu</a></li>
+    <li><a href="https://www.berliner-zeitung.de/article/bka-lagebild-missbrauch-kinder-anstieg-online-delikte-10219147">Berliner Zeitung: BKA-Lagebild Missbrauch Kinder</a></li>
+  </ul></details>
+
+  <h3 style="margin-top:44px">Deutschland: Menschenhandel und Ausbeutung</h3>
+  <p>Das jüngste Bundeslagebild, das wir finden konnten, bezieht sich auf 2024 und erschien am 28. August 2025. Die Ermittlungsbehörden schlossen 576 Verfahren wegen Menschenhandels und Ausbeutung ab (2023: 509) — der höchste Stand seit dem Jahr 2000. Es gab 465 Opfer sexueller Ausbeutung und 603 Tatverdächtige (2023: 566). Ein Lagebild für das Berichtsjahr 2025 haben wir bei der Recherche noch nicht gefunden.</p>
+
+  <figure class="chart" style="margin-left:0;margin-right:0">
+    <p class="ct">Abgeschlossene Ermittlungsverfahren, Deutschland</p>
+    <div class="legend"><span><i class="g"></i>2023</span><span><i class="y"></i>2024</span></div>
+    <div class="row"><div class="lab">Menschenhandel und Ausbeutung, gesamt</div>
+      <div class="b"><span class="yr">2023</span><div class="track"><div class="fill g" style="width:67.9%"></div><span class="val">509</span></div></div>
+      <div class="b"><span class="yr">2024</span><div class="track"><div class="fill y" style="width:76.8%"></div><span class="val">576</span></div></div>
+    </div>
+    <div class="row"><div class="lab">darunter: sexuelle Ausbeutung</div>
+      <div class="b"><span class="yr">2023</span><div class="track"><div class="fill g" style="width:42.5%"></div><span class="val">319</span></div></div>
+      <div class="b"><span class="yr">2024</span><div class="track"><div class="fill y" style="width:48.5%"></div><span class="val">364</span></div></div>
+    </div>
+    <div class="row"><div class="lab">darunter: Arbeitsausbeutung</div>
+      <div class="b"><span class="yr">2023</span><div class="track"><div class="fill g" style="width:4.9%"></div><span class="val">37</span></div></div>
+      <div class="b"><span class="yr">2024</span><div class="track"><div class="fill y" style="width:5.5%"></div><span class="val">41</span></div></div>
+    </div>
+    <figcaption>Weitere Formen sind nicht dargestellt. Quelle: BKA-Bundeslagebild Menschenhandel und Ausbeutung 2024.</figcaption>
+  </figure>
+
+  <div class="assess"><b>Einschätzung</b><p>„Höchststand“ bezieht sich auf abgeschlossene Verfahren. Dieses Maß hängt auch davon ab, wie viel Ermittlungsarbeit geleistet wird. Fachberatungsstellen (KOK) melden höhere Fallzahlen als das BKA, weil das Lagebild nur Fälle mit abgeschlossenen Ermittlungen zeigt.</p></div>
+
+  <details class="src"><summary>Quellen anzeigen</summary><ul>
+    <li><a href="https://www.bka.de/DE/Presse/Listenseite_Pressemitteilungen/2025/Presse2025/250828_PM_BLB_Menschenhandel.html">BKA: Pressemitteilung zum Bundeslagebild Menschenhandel und Ausbeutung (28.08.2025)</a></li>
+    <li><a href="https://mediendienst-integration.de/kriminalitaet/menschenhandel/betroffene-von-menschenhandel/">Mediendienst Integration: Betroffene von Menschenhandel</a></li>
+    <li><a href="https://www.berliner-zeitung.de/article/loverboy-masche-oft-genutzt-polizei-kaempft-gegen-frauenhaendler-neuer-hoechststand-2352387">Berliner Zeitung: Bundeslagebild Menschenhandel, neuer Höchststand</a></li>
+    <li><a href="https://www.kok-gegen-menschenhandel.de/fileadmin/user_upload/medien/KOK_informiert/PM_KOK_Datenbericht_2025.pdf">KOK e. V.: Pressemitteilung zum Datenbericht 2025</a></li>
+    <li><a href="https://dserver.bundestag.de/btd/21/046/2104667.pdf">Deutscher Bundestag, Drucksache 21/4667 (Zahlen für 2025 lagen zum Zeitpunkt der Antwort nicht vor)</a></li>
+  </ul></details>
+
+  <h3 style="margin-top:44px">Weltweit: Schätzung und Erfassung</h3>
+  <p>Die ILO schätzte für 2021, dass an einem durchschnittlichen Tag 27,6 Millionen Menschen in Zwangsarbeit waren. Hinzu kamen 22 Millionen Menschen in Zwangsehen; zusammen ergibt das die oft genannten 50 Millionen in „moderner Sklaverei“. Eine neuere globale Schätzung haben wir nicht gefunden.</p>
+
+  <figure class="chart" style="margin-left:0;margin-right:0">
+    <p class="ct">Zwangsarbeit weltweit, 27,6 Mio. Menschen (ILO-Schätzung für 2021)</p>
+    <div class="stack" role="img" aria-label="Aufteilung: 17,3 Mio. Privatwirtschaft, 6,3 Mio. kommerzielle sexuelle Ausbeutung, 3,9 Mio. staatlich auferlegt">
+      <div class="seg s1" style="flex:17.3">17,3</div>
+      <div class="seg s2" style="flex:6.3">6,3</div>
+      <div class="seg s3" style="flex:3.9">3,9</div>
+    </div>
+    <div class="keys">
+      <span><i class="y"></i>17,3 Mio. in der Privatwirtschaft (ohne sexuelle Ausbeutung)</span>
+      <span><i class="l"></i>6,3 Mio. in kommerzieller sexueller Ausbeutung</span>
+      <span><i class="d"></i>3,9 Mio. in staatlich auferlegter Zwangsarbeit</span>
+    </div>
+    <figcaption>Schätzung auf Basis von Modellen und Befragungen. Rundungsdifferenzen möglich. Darunter etwa 3,3 Mio. Kinder.</figcaption>
+  </figure>
+
+  <ul class="facts">
+    <li><b>UNODC, Global Report on Trafficking in Persons 2026</b> (Ende November 2026): Daten aus 152 Ländern, mehr als 75.000 erfasste Opfer im Jahr 2024.</li>
+    <li>Die Zahl erfasster Mädchen als Opfer sexueller Ausbeutung stieg von 2022 bis 2024 um mehr als 12 % und lag 2024 um 78 % über dem Wert von 2019.</li>
+    <li>Der Bericht beschreibt, dass Täter zunehmend soziale Medien, Dating-Apps, Online-Spiele und verschlüsselte Messenger nutzen.</li>
+  </ul>
+
+  <div class="assess"><b>Einschätzung</b><p>Erfasste Opfer (UNODC) und geschätzte Betroffene (ILO) messen Verschiedenes: Der eine Wert zählt, was Behörden in einem Jahr erkannt haben, der andere schätzt, wer an einem Durchschnittstag betroffen ist. Wir setzen beide bewusst nicht ins Verhältnis.</p></div>
+
+  <details class="src"><summary>Quellen anzeigen</summary><ul>
+    <li><a href="https://www.ilo.org/resource/news/50-million-people-worldwide-modern-slavery-0">ILO: 50 million people worldwide in modern slavery</a></li>
+    <li><a href="https://www.ilo.org/global/topics/forced-labour/statistics/lang--en/index.htm">ILO: Data and research on forced labour (Global Estimates 2022)</a></li>
+    <li><a href="https://www.unodc.org/unodc/en/data-and-analysis/glotip.html">UNODC: Global Report on Trafficking in Persons</a></li>
+    <li><a href="https://www.drugsandalcohol.ie/47259/1/Global_Report_Trafficking_in_Persons_2026.pdf">UNODC: Global Report on Trafficking in Persons 2026 (PDF)</a></li>
+    <li><a href="https://pina.com.fj/2026/12/16/human-trafficking-detections-surge-62-percent-in-east-asia-and-pacific-un-report-finds/">PINA: Bericht über den UNODC-Report 2026</a></li>
+    <li><a href="https://www.dhakatribune.com/amp/world/426168/traffickers-increasingly-target-girls-online-un">Dhaka Tribune: Traffickers increasingly target girls online</a></li>
+    <li><a href="https://allafrica.com/stories/202612020012.html">allAfrica: Digital tools fuel a new era of human trafficking</a></li>
+  </ul></details>
+
+  <h3 style="margin-top:44px">Entwicklungshilfe 2025 (vorläufig)</h3>
+  <ul class="facts">
+    <li>Weltweit: 174,3 Mrd. US-Dollar, 23,1 % weniger als 2024 — der stärkste jährliche Rückgang seit Beginn der Aufzeichnungen (OECD). Der Rückgang der US-Gelder um 56,9 % macht rund drei Viertel davon aus.</li>
+    <li>Deutschland: 29,1 Mrd. US-Dollar (rund 26 Mrd. €) und damit erstmals größter Geber in absoluten Zahlen, knapp vor den USA (29,0). Inflationsbereinigt gab Deutschland 17,4 % weniger aus als 2024.</li>
+    <li>Rund 17 % der deutschen Leistungen (etwa 4,3 Mrd. €) sind Kosten für Geflüchtete im Inland.</li>
+    <li>Die humanitäre Hilfe sank weltweit um mehr als ein Drittel. Die OECD erwartet für 2026 einen weiteren Rückgang um 5,8 %.</li>
+  </ul>
+
+  <figure class="chart" style="margin-left:0;margin-right:0">
+    <p class="ct">Deutsche ODA-Quote (Anteil am Bruttonationaleinkommen)</p>
+    <div class="row" style="margin-top:6px">
+      <div class="b"><span class="yr" style="flex-basis:150px">2024</span><div class="track"><div class="fill g" style="width:68%"></div><span class="val">0,68 %</span></div></div>
+      <div class="b"><span class="yr" style="flex-basis:150px">2025</span><div class="track"><div class="fill y" style="width:56%"></div><span class="val">0,56 %</span></div></div>
+      <div class="b"><span class="yr" style="flex-basis:150px">2025 ohne Inlandskosten für Geflüchtete</span><div class="track"><div class="fill l" style="width:46%"></div><span class="val">0,46 %</span></div></div>
+      <div class="b"><span class="yr" style="flex-basis:150px">UN-Ziel</span><div class="track"><div class="fill target" style="width:70%"></div><span class="val">0,70 %</span></div></div>
+    </div>
+    <figcaption>Vorläufige OECD-Daten, April 2026. Quelle: OECD, BMZ, epd.</figcaption>
+  </figure>
+
+  <div class="assess"><b>Einschätzung</b><p>Welche Wirkung die Kürzungen auf Programme gegen Menschenhandel und für Kinderschutz haben, weisen die vorläufigen Daten nicht aus. Die endgültigen Zahlen für 2025 hat die OECD für Dezember 2026 angekündigt; wir haben sie noch nicht geprüft.</p></div>
+
+  <details class="src"><summary>Quellen anzeigen</summary><ul>
+    <li><a href="https://www.oecd.org/en/data/insights/data-explainers/2026/04/a-historic-decline-in-foreign-aid-preliminary-2025-oda-data.html">OECD: A historic decline in foreign aid — preliminary 2025 ODA data</a></li>
+    <li><a href="https://www.oecd.org/en/about/news/press-releases/2026/04/international-aid-fell-sharply-in-2025-says-oecd.html">OECD: International aid fell sharply in 2025 (Pressemitteilung)</a></li>
+    <li><a href="https://www.deutschland.de/de/topic/politik/entwicklungszusammenarbeit-deutschland-oda-groesster-geber">deutschland.de: Deutschland größter Geber weltweit (14.04.2026)</a></li>
+    <li><a href="https://www.evangelisch.de/inhalte/254457/09-04-2026/deutschland-trotz-kuerzungen-groesster-geber-von-entwicklungshilfe">epd: Deutschland trotz Kürzungen größter Geber (09.04.2026)</a></li>
+  </ul></details>
+</div></section>
+
+<section id="dunkelfeld"><div class="wrap">
+  <p class="label">Das Prinzip hinter dem Namen</p>
+  <h2>Das Dunkelfeld: was nicht erfasst wird</h2>
+  <p>Das Dunkelfeld ist per Definition das, was nicht angezeigt, nicht erkannt und nicht erfasst wird. Deshalb bekommt es auf dieser Seite keine Prozentzahl. Schätzungen wie die der ILO beruhen auf Modellen und Befragungen und sind als Schätzungen gekennzeichnet.</p>
+
+  <svg class="berg" viewBox="0 0 600 380" role="img" aria-labelledby="bergT bergD">
+    <title id="bergT">Schematischer Eisberg: Hellfeld und Dunkelfeld</title>
+    <desc id="bergD">Schematische Darstellung ohne Messwerte. Über der Wasserlinie liegt das erfasste Hellfeld, darunter das Dunkelfeld, dessen Größe unbekannt ist.</desc>
+    <rect width="600" height="380" fill="#101010"/>
+    <line x1="0" y1="120" x2="600" y2="120" stroke="#f5c400" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <polygon points="250,120 285,62 308,84 335,36 372,120" fill="#e9e6df"/>
+    <polygon points="250,120 372,120 452,168 486,238 436,316 344,350 238,336 150,282 128,206 190,152" fill="#1a1a1a" stroke="#3a3a3a" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <text x="14" y="110" font-size="18" fill="#f5c400" letter-spacing="2">WASSERLINIE</text>
+    <text x="392" y="64" font-size="24" font-weight="700" fill="#e9e6df">HELLFELD</text>
+    <text x="392" y="90" font-size="18" fill="#c9c4b8">erfasst</text>
+    <text x="304" y="214" font-size="32" font-weight="700" fill="#f5c400" text-anchor="middle">DUNKELFELD</text>
+    <text x="304" y="248" font-size="22" fill="#c9c4b8" text-anchor="middle">Größe unbekannt</text>
+    <text x="304" y="282" font-size="17" fill="#9b978d" text-anchor="middle">nicht angezeigt · nicht erkannt</text>
+  </svg>
+  <p style="font:12px/1.5 var(--mono);color:var(--muted);margin-top:12px">Schematisch. Die Größenverhältnisse sind keine Messwerte.</p>
+</div></section>
+
+<section id="epstein"><div class="wrap">
+  <p class="label">Fallstudie · Stand 26. Dezember 2026</p>
+  <h2>Epstein-Akten: was gesichert ist, was offen bleibt</h2>
+  <p><span class="chip ok">belegt</span> Jeffrey Epstein bekannte sich 2008 schuldig, eine Minderjährige zur Prostitution angeworben zu haben. 2019 wurde er erneut angeklagt und starb vor dem Prozess in Haft. Seine Vertraute Ghislaine Maxwell wurde 2021 schuldig gesprochen und 2022 wegen Menschenhandels mit Minderjährigen zu 20 Jahren Haft verurteilt.</p>
+
+  <ol class="dated">
+    <li><time datetime="2025-11-19">19.11.2025</time><p>Der Epstein Files Transparency Act wird unterzeichnet. Das Justizministerium muss die Unterlagen durchsuchbar und herunterladbar veröffentlichen.</p></li>
+    <li><time datetime="2026-01-30">30.01.2026</time><p>Das Justizministerium veröffentlicht mehr als 3 Millionen Seiten, über 2.000 Videos und 180.000 Bilder; insgesamt nennt es knapp 3,5 Millionen Dateien. Berichte kritisieren mangelhafte Schwärzungen und weisen darauf hin, dass viele Unterlagen ohne Kontext oder Bestätigung erschienen.</p></li>
+    <li><time datetime="2026-12">Dezember 2026</time><p>Repräsentantenhaus (419 : 4) und Senat (einstimmig) beschließen ein zweites Gesetz. Abgeordnete, Generalstaatsanwälte der Bundesstaaten und Betroffene können das Justizministerium damit auf Veröffentlichung verklagen. Der Präsident legt sein Veto ein.</p></li>
+    <li><time datetime="2026-12-17">17.12.2026</time><p>Der Kongress überstimmt das Veto, das zweite Gesetz gilt. Es nennt keine Frist für neue Veröffentlichungen.</p></li>
+    <li><time datetime="2026-12-25">Ende Dezember 2026</time><p>Laut Presseberichten teilt das Justizministerium einem Oppositionsabgeordneten mit, Unterlagen, die es als nicht einschlägig einstuft, nicht zu veröffentlichen, und bietet Einsicht in einen Leseraum an. Das Ministerium kündigt an, Teile des Gesetzes vor Gericht anzufechten. Das Primärdokument haben wir nicht eingesehen.</p></li>
+  </ol>
+
+  <h3>Offen</h3>
+  <ul class="facts">
+    <li>Ob und wann weitere Unterlagen erscheinen — es gibt keinen Termin.</li>
+    <li>Wie viele Unterlagen das Ministerium als „nicht einschlägig“ zurückhält.</li>
+    <li>Gerichtsverfahren, darunter Klagen von Bundesstaaten (New Mexico, Oklahoma).</li>
+  </ul>
+
+  <div class="assess"><b>Einschätzung</b><p>Eine Nennung in den Akten ist kein Beleg für eine Straftat. Kontakte, E-Mails und Terminkalender zeigen Beziehungen, nicht Mittäterschaft. Strafrechtlich zählt, was Gerichte feststellen.</p></div>
+
+  <details class="src"><summary>Quellen anzeigen</summary><ul>
+    <li><a href="https://www.npr.org/2026/12/21/nx-s1-6088017/epstein-trump-doj-files">NPR: The lawsuits are starting. When could we see more Epstein files? (21.12.2026)</a></li>
+    <li><a href="https://de.wikipedia.org/wiki/Epstein-Akten">Wikipedia: Epstein-Akten (Übersicht, kein Primärdokument)</a></li>
+    <li><a href="https://www.nacionale.com/en/articles/is-doj-refusing-to-release-epstein-files-christmas-eve-letter-garcia-reading-room">nacionale.com: Is the DOJ refusing to release the rest of the Epstein files? (Presseauswertung)</a></li>
+  </ul></details>
+</div></section>
+
+<section id="einordnung"><div class="wrap">
+  <p class="label">Spreu vom Weizen</p>
+  <h2>Belegt, umstritten, unbelegt</h2>
+  <p>Echte Fälle und erfundene Geschichten werden oft in einem Atemzug genannt. Das schadet den echten Fällen: Wer widerlegte Behauptungen verbreitet, liefert Kritikern das Argument „alles Spinnerei“.</p>
+
+  <table class="tbl">
+    <thead><tr><th>Aussage</th><th>Einordnung</th><th>Grundlage</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Aussage">Menschenhandel und sexueller Missbrauch von Kindern sind weltweit und in Deutschland dokumentierte Realität.</td><td data-l="Einordnung"><span class="chip ok">belegt</span></td><td data-l="Grundlage">BKA, UNODC, ILO</td></tr>
+      <tr><td data-l="Aussage">Epstein betrieb ein Netzwerk zum Missbrauch Minderjähriger; Maxwell wurde dafür verurteilt.</td><td data-l="Einordnung"><span class="chip ok">belegt</span></td><td data-l="Grundlage">Gerichtsurteile, veröffentlichte Akten</td></tr>
+      <tr><td data-l="Aussage">Epstein handelte im Auftrag eines Geheimdienstes.</td><td data-l="Einordnung"><span class="chip mid">umstritten</span></td><td data-l="Grundlage">Einzelne Aussagen und Thesen von Journalisten und Zeugen; kein gerichtlicher Beleg</td></tr>
+      <tr><td data-l="Aussage">Es gibt eine vollständige „Kundenliste“ mit mächtigen Namen.</td><td data-l="Einordnung"><span class="chip no">unbelegt</span></td><td data-l="Grundlage">Bislang nicht aufgetaucht; Nennung in Akten belegt keine Tat</td></tr>
+      <tr><td data-l="Aussage">Pizzagate: Kinder wurden in einem Keller der Pizzeria Comet Ping Pong festgehalten.</td><td data-l="Einordnung"><span class="chip no">widerlegt</span></td><td data-l="Grundlage">Es gibt dort keinen Keller; am 04.12.2016 feuerte ein Bewaffneter in dem Lokal</td></tr>
+      <tr><td data-l="Aussage">Eliten töten Kinder in Ritualen und gewinnen daraus „Adrenochrom“.</td><td data-l="Einordnung"><span class="chip no">unbelegt</span></td><td data-l="Grundlage">Kein Beleg; die Erzählung folgt der alten Ritualmordlegende (Blood Libel)</td></tr>
+      <tr><td data-l="Aussage">Ein einzelner Mastermind steuert alles.</td><td data-l="Einordnung"><span class="chip no">unbelegt</span></td><td data-l="Grundlage">Anreize, Netzwerke und Gruppendynamik erklären viel; zentrale Steuerung ist nicht belegt</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section id="nicht"><div class="wrap">
+  <p class="label">Grenzen</p>
+  <h2>Was wir ausdrücklich nicht behaupten</h2>
+  <ul class="nots">
+    <li>Wir behaupten nichts über Schuld oder Motive einzelner Personen, die in Akten oder Berichten vorkommen. Wer verurteilt ist, steht als verurteilt da. Sonst gilt: Namen sind keine Beweise.</li>
+    <li>Wir nennen keine Zahl für das Dunkelfeld. Wo es keine belastbare Messung gibt, steht „unbekannt“.</li>
+    <li>Wir behaupten keine zentrale Steuerung. Wo Netzwerke durch Urteile oder amtliche Feststellungen belegt sind, benennen wir sie — als Einzelfälle, nicht als Weltbild.</li>
+    <li>Wir erklären Strukturen nicht über Religion oder Herkunft von Menschen.</li>
+    <li>Wir setzen erfasste Opfer und geschätzte Betroffene nicht ins Verhältnis, weil beide Zahlen Verschiedenes messen.</li>
+  </ul>
+</div></section>
+
+<section id="weiter"><div class="wrap">
+  <p class="label">Weiter</p>
+  <h2>Alles Weitere auf dunkelfeld.report</h2>
+  <div class="next">
+    <p>Dossiers, Analysen und Quellenarchiv liegen auf <strong>dunkelfeld.report</strong>. Dort gibt es auch das Prebunking-Spiel „Der Leuchtturm-Plan“: Manipulationsmuster erkennen, bevor sie wirken.</p>
+    <div class="cta">
+      <a class="btn" href="https://dunkelfeld.report/">Zu dunkelfeld.report →</a>
+      <a class="btn ghost" href="https://dunkelfeld.report/spiel-leuchtturm-plan.html">Spiel: Der Leuchtturm-Plan</a>
+    </div>
+  </div>
+
+  <div class="help">
+    <b>Hilfe für Betroffene und Beobachter</b>
+    <ul>
+      <li>Hilfetelefon Sexueller Missbrauch: <a href="tel:08002255530">0800 22 55 530</a> (kostenfrei, anonym) · <a href="https://www.hilfe-portal-missbrauch.de">hilfe-portal-missbrauch.de</a></li>
+      <li>Nummer gegen Kummer für Kinder und Jugendliche: <a href="tel:116111">116 111</a></li>
+      <li>Hilfetelefon Gewalt gegen Frauen: <a href="tel:116016">116 016</a></li>
+      <li>Akute Gefahr: Polizei <a href="tel:110">110</a></li>
+    </ul>
+  </div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <p class="mono">dunkelfeld.info · führt weiter zu dunkelfeld.report</p>
+  <p><strong>Hinweis zur Methodik.</strong> Alle Angaben beruhen auf öffentlich zugänglichen Quellen: Lagebildern und Statistiken von Behörden, Berichten internationaler Organisationen, Gerichtsurteilen und Berichten etablierter Medien. Zahlen tragen Jahr und Quelle, vorläufige Werte sind gekennzeichnet, Einschätzungen sind rot hinterlegt. Leserinnen und Leser sind eingeladen, die verlinkten Quellen selbst zu prüfen.</p>
+  <p><a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></p>
+</div></footer>
+</body>
+</html>
